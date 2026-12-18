@@ -1,0 +1,10 @@
+firmware/node/include/secrets.h
+.pio/
+__pycache__/
+*.pyc
+local.mk
+.env
+*.db
+*.kicad_prl
+.history/
+*-backups/

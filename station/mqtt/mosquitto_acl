@@ -1,0 +1,19 @@
+# ACL SmartFarm (HANDOFF 7.2). Ten user cua node = node_id (bed1, bed2).
+# station = phan mem tren Pi: doc moi so do, gui lenh bom / cau hinh.
+user station
+topic read farm/#
+topic write farm/+/cmd/#
+topic write farm/+/cfg
+
+# Moi node: chi ghi so do/trang thai/su kien cua chinh no, chi doc lenh/cau hinh cua chinh no.
+pattern write farm/%u/telemetry
+pattern write farm/%u/status
+pattern write farm/%u/event
+pattern read farm/%u/cmd/#
+pattern read farm/%u/cfg
+
+# Node moi khong mat khau (firmware env "node", ten n-xxxxxx = client id): chi topic cua chinh no, khong gui lenh bom.
+pattern write farm/%c/telemetry
+pattern write farm/%c/status
+pattern write farm/%c/event
+pattern read farm/%c/cmd/#

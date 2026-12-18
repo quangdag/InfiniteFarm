@@ -1,0 +1,3 @@
+model,dinh_dang,thiet_bi,so_lan,ms_tung_lan,ms_on_dinh,ms_cpu_4_luong_p50,ghi_chu
+tang2_cachua_v5,ncnn_fp16,Vulkan GPU V3D 4.2 (Pi 4),4,788;719;719;719,719,34.6,tinh ca tien xu ly; 25/11 tren Pi 4 (Mesa v3dv)
+tang1_v2,ncnn_fp16,Vulkan GPU V3D 4.2 (Pi 4),4,5727;5674;5684;5697,5690,251.1,tinh ca tien xu ly; chay 100 lan mat >10 phut nen dung o 4 lan

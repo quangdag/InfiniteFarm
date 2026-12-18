@@ -1,0 +1,5 @@
+tap_test,n_anh,model,mAP50,mAP50_95,precision,recall,so_tham_so,dung_luong_mb,gflops
+tat_ca,445,tang1_v2_1_lop_la,0.9419,0.6823,0.9136,0.8675,3138003,6.48,5.6
+tat_ca,445,tuan11_7_lop_gop_1,0.844,0.5268,0.7925,0.8101,3139461,6.49,5.6
+ca_chua,160,tang1_v2_1_lop_la,0.9553,0.5718,0.9617,0.9695,3138003,6.48,5.6
+ca_chua,160,tuan11_7_lop_gop_1,0.7966,0.3935,0.7105,0.878,3139461,6.49,5.6

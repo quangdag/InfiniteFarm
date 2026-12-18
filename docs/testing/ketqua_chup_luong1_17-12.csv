@@ -1,0 +1,6 @@
+lan,tong_s_bam_den_co_ket_qua,ai_ms_3_khung,ket_luan,ghi_chu
+1,5.21,1132.0,Khong co la trong anh,"Pi 4, camera V2 (imx219), che do on dinh 3 khung 1640x1232 + AI NCNN FP16; goi chup_ngay() tren Pi; dashboard 8005 dang phat hinh truc tiep (nhuong camera)"
+2,4.84,841.9,Khong co la trong anh,
+3,3.99,496.6,Khong co la trong anh,
+4,5.58,804.9,Khong co la trong anh,
+5,4.64,751.4,Khong co la trong anh,"trung vi 4.84 s, lon nhat 5.58 s; nhiet do CPU 47.7 C. CHUA co cay trong khung: anh co la thi tang 2 chay them (anh mau 1 khung 336-561 ms, tram.log 17/12 18:03-18:04)"

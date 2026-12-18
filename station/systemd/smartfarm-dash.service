@@ -1,0 +1,18 @@
+# Dashboard noi bo cong 8005 (camera + AI truc tiep, hieu nang, node bed1 that, thu nhanh lenh bom).
+# Chi nhan may trong mang SmartFarm 10.42.0.0/24 va day LAN 192.168.137.0/24; can dang nhap (mat khau app 8003).
+# Cai: mingw32-make dash-service (go sudo). Tat: mingw32-make dash-off.
+[Unit]
+Description=SmartFarm dashboard noi bo (cong 8005)
+Wants=network-online.target
+After=network-online.target mosquitto.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/smartfarm
+ExecStart=/home/pi/smartfarm/venv/bin/python dashboard_noibo.py
+Restart=on-failure
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

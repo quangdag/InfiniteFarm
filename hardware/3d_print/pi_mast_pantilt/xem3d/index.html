@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cột treo Pi với hộp hạ áp</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5ef,#12160f);--ink:light-dark(#1b221c,#e7ede6);--mute:light-dark(#566258,#a5b1a7);--line:light-dark(#d6dbd3,#2c362d);--card:light-dark(#ffffff,#1b2119);--acc:#2f7a3e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+header{padding:14px 16px 8px;max-width:1400px;margin:0 auto}
+h1{font-size:clamp(22px,3.4vw,32px);line-height:1.1;margin:0}
+header p{margin:6px 0 0;color:var(--mute);max-width:80ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;max-width:1400px;margin:0 auto;padding:0 16px 24px}
+#v{position:relative;height:min(76vh,760px);border-radius:12px;overflow:hidden;background:light-dark(#e9ece4,#0b0f0a)}
+#v canvas{display:block;width:100%;height:100%;touch-action:none}
+#tai{position:absolute;inset:auto 12px 12px 12px;font-size:13px;color:var(--mute)}
+aside{display:flex;flex-direction:column;gap:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+h2{font-size:15px;margin:0 0 8px}
+.nut{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+label.p{display:flex;align-items:center;gap:8px;min-height:30px;font-size:14px;cursor:pointer}
+label.p i{width:14px;height:14px;border-radius:3px;flex:none}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.r{display:grid;grid-template-columns:4em minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:14px}
+ul{margin:0;padding-left:18px;font-size:14px}
+li{margin:3px 0}
+.nho{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#v{height:62vh}}
+</style>
+</head>
+<body>
+<header>
+<h1>Cột treo Pi: thêm hộp hạ áp 5 V cho servo</h1>
+<p>Hộp hạ áp (đỏ) nằm trên tay cột, sát servo pan. Máng phía ống giữ jack DC cái (đen): cắm dây 12 V lấy chung adapter của node. Kéo để xoay, cuộn để phóng to.</p>
+</header>
+<main>
+<div id="v"><div id="tai">Đang tải mô hình…</div></div>
+<aside>
+<section>
+<h2>Góc nhìn</h2>
+<div class="nut">
+<button id="b-toan" type="button">Toàn cảnh</button>
+<button id="b-ha" type="button">Hộp hạ áp</button>
+<button id="b-pin" type="button">Jack DC</button>
+<button id="b-nap" type="button" aria-pressed="false">Bỏ nắp</button>
+</div>
+</section>
+<section>
+<h2>Quay camera</h2>
+<div class="r"><span>Pan</span><input id="pan" type="range" min="-90" max="90" value="0" aria-label="Góc pan"><output id="pan-v">0°</output></div>
+<div class="r"><span>Tilt</span><input id="tilt" type="range" min="-45" max="25" value="0" aria-label="Góc tilt"><output id="tilt-v">0°</output></div>
+<p class="nho">Giới hạn giống pan_tilt.py: pan −90…90°, tilt −45…25°.</p>
+</section>
+<section>
+<h2>Các phần</h2>
+<div id="ds"></div>
+</section>
+<section>
+<h2>Mua ở Điện tử Spider</h2>
+<ul>
+<li>Mạch "[Output 5V] Mạch nguồn ổn áp DC 5V 3A LM2596S": 20.000 đ</li>
+<li>Dây chia DC 1 ra 2, jack DC cái 5,5 × 2,1 có domino vặn vít</li>
+<li>Dây rút ≥ 100 mm, băng keo xốp 2 mặt</li>
+</ul>
+<p class="nho">Giá xem trên dientuspider.com ngày 17/12/2026. Kích thước mạch và jack là cỡ phổ biến, chưa đo hàng thật.</p>
+</section>
+</aside>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script>
+{
+const TEN = {chau:'Chậu (minh họa)',ong:'Ống PVC Ø21',kep_chau:'Kẹp miệng chậu',dau_cot_tay:'Đầu cột + tay',khung_pan:'Khung pan',cang_tilt:'Càng tilt',
+  servo_pan:'Servo pan',servo_tilt:'Servo tilt',pi4:'Pi 4 (vỏ nhôm)',camera:'Camera V2',hop_ha_ap:'Hộp hạ áp',nap_ha_ap:'Nắp hộp hạ áp',
+  mach_lm2596:'Mạch LM2596S',jack_dc:'Jack DC cái 12 V'};
+const PAN = ['khung_pan','servo_tilt'], TILT = ['cang_tilt','camera'];
+const PAN_X = 118, TILT_Z = 541, NAP = ['nap_ha_ap'];
+const v = document.getElementById('v'), tai = document.getElementById('tai');
+const r = new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2)); v.appendChild(r.domElement);
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35,1,5,5000);
+cam.up.set(0,0,1);
+sc.add(new THREE.HemisphereLight(0xffffff,0x667766,0.9));
+const dl = new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(-300,-500,900); sc.add(dl);
+const ctl = new THREE.OrbitControls(cam,r.domElement); ctl.enableDamping = true;
+const panG = new THREE.Group(), tiltG = new THREE.Group();
+panG.position.set(PAN_X,0,0); tiltG.position.set(0,0,TILT_Z); panG.add(tiltG); sc.add(panG);
+const m = {};
+function nhin(t, d){ctl.target.set(...t); cam.position.set(t[0]+d[0],t[1]+d[1],t[2]+d[2]); ctl.update();}
+const G = {toan:[[60,0,330],[-700,-900,420]], ha:[[80,0,575],[-70,-120,120]], pin:[[35,0,575],[-110,-110,90]]};
+function size(){const w=v.clientWidth,h=v.clientHeight; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(v);
+fetch('model.json').then(x=>x.json()).then(ds=>{
+  const ld = new THREE.STLLoader();
+  document.getElementById('ds').innerHTML = ds.map(p=>`<label class="p"><input type="checkbox" checked data-t="${p.ten}"><i style="background:${p.mau}"></i>${TEN[p.ten]||p.ten}</label>`).join('');
+  ds.forEach(p=>{
+    const geo = ld.parse(Uint8Array.from(atob(p.stl),c=>c.charCodeAt(0)).buffer);
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({color:p.mau,roughness:.65,metalness:.05,transparent:p.ten==='chau',opacity:p.ten==='chau'?.35:1});
+    const me = new THREE.Mesh(geo,mat); m[p.ten] = me;
+    if (TILT.includes(p.ten)) {me.position.set(-PAN_X,0,-TILT_Z); tiltG.add(me);}
+    else if (PAN.includes(p.ten)) {me.position.set(-PAN_X,0,0); panG.add(me);}
+    else sc.add(me);
+  });
+  tai.textContent = '';
+}).catch(()=>{tai.textContent='Không tải được mô hình.';});
+document.getElementById('ds').addEventListener('change',e=>{const t=e.target.dataset.t; if(m[t]) m[t].visible=e.target.checked;});
+const bn = document.getElementById('b-nap');
+bn.addEventListener('click',()=>{const on = bn.getAttribute('aria-pressed')!=='true'; bn.setAttribute('aria-pressed',on);
+  NAP.forEach(t=>{if(m[t]) m[t].visible=!on; const c=document.querySelector(`[data-t="${t}"]`); if(c) c.checked=!on;});});
+[['b-toan','toan'],['b-ha','ha'],['b-pin','pin']].forEach(([id,k])=>document.getElementById(id).addEventListener('click',()=>nhin(...G[k])));
+const pan = document.getElementById('pan'), tilt = document.getElementById('tilt');
+function quay(){panG.rotation.z = pan.value*Math.PI/180; tiltG.rotation.y = -tilt.value*Math.PI/180;
+  document.getElementById('pan-v').textContent = pan.value+'°'; document.getElementById('tilt-v').textContent = tilt.value+'°';}
+pan.addEventListener('input',quay); tilt.addEventListener('input',quay);
+nhin(...G.toan); size();
+(function ve(){requestAnimationFrame(ve); ctl.update(); r.render(sc,cam);})();
+}
+</script>
+</body>
+</html>

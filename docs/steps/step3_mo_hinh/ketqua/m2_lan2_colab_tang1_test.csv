@@ -1,0 +1,2 @@
+model,split,mAP50,mAP50_95,precision,recall
+tang1_la_yolov8n_512_v2,test,0.9418,0.6821,0.9136,0.8675

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ Pi và ESP32</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#0f1a12);--ink:light-dark(#18231b,#e6efe7);--mute:light-dark(#4d5c51,#a9b8ac);--leaf:light-dark(#1f6f3a,#5fc27f);--leafbg:light-dark(#e3f1e5,#173222);--soil:light-dark(#7a4b2a,#d9a77f);--soilbg:light-dark(#f4ebe2,#2a1f17);--sun:#e0a100;--line:light-dark(#c9d3cb,#2f4234)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--leaf);color:#fff;padding:28px 16px 24px}
+header p{max-width:70ch;margin:8px 0 0;opacity:.92}
+main,header>div{max-width:1240px;margin:0 auto}
+main{padding:0 16px 48px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:44px 0 10px}
+p{max-width:70ch}
+.nho{font-size:14px;color:var(--mute)}
+figure{margin:20px 0 0}
+svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.buoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none;counter-reset:b}
+.buoc li{counter-increment:b;background:var(--leafbg);padding:14px 14px 14px 52px;position:relative;border-radius:10px}
+.buoc li::before{content:counter(b);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.buoc li.bo{background:var(--soilbg)}.buoc li.bo::before{background:var(--soil)}
+.buoc b{display:block}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
+.so div{background:var(--leafbg);border-radius:10px;padding:14px}
+.so strong{display:block;font-size:34px;line-height:1.1;color:var(--leaf)}
+.so .uoc{background:var(--soilbg)}.so .uoc strong{color:var(--soil)}
+.thanh{margin-top:14px}
+.thanh div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.thanh span{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--leaf)}
+.thanh .a span{background:var(--soil)}
+.thanh em{font-style:normal;font-size:14px;color:var(--mute)}
+.gia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+label{font-size:14px;color:var(--mute);display:block}
+input{font:inherit;font-size:16px;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{padding:0;border:0;accent-color:var(--leaf)}
+input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tra{border-left:4px solid var(--sun);padding:10px 14px;background:var(--soilbg);border-radius:0 8px 8px 0;max-width:80ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div>
+<h1>Một Pi làm trạm, mỗi luống chỉ thêm một node ESP32</h1>
+<p>Pi giữ camera, AI, cơ sở dữ liệu và web app. Mỗi luống chỉ cần một node ESP32 rẻ tiền để đo và điều khiển bơm. Chụp và chạy AI cho một luống mất khoảng 5 giây, nên Pi không phải chỗ giới hạn số luống.</p>
+</div></header>
+<main>
+
+<h2>Pi và ESP32 nói chuyện với nhau thế nào</h2>
+<figure>
+<svg viewBox="0 0 1000 500" role="img" aria-label="Node ESP32 ở luống gửi số đo qua Wi-Fi SmartFarm tới MQTT trên Pi; Pi ghi vào farm.db, chụp lá luống 1, chạy AI, hiện trên web app; điện thoại xem qua Tailscale; lệnh tưới đi ngược về node." font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="13">
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="20" y="20" width="270" height="310" rx="12" fill="var(--leafbg)" stroke="var(--leaf)" stroke-width="2"/>
+<rect x="38" y="62" width="234" height="118" rx="8" fill="var(--bg)"/>
+<rect x="38" y="194" width="234" height="48" rx="8" fill="var(--bg)"/>
+<rect x="38" y="256" width="234" height="58" rx="8" fill="var(--bg)" stroke="var(--leaf)"/>
+<rect x="20" y="360" width="270" height="110" rx="12" stroke-dasharray="6 5"/>
+<rect x="360" y="20" width="300" height="450" rx="12" fill="var(--soilbg)" stroke="var(--soil)" stroke-width="2"/>
+<rect x="380" y="60" width="260" height="56" rx="8" fill="var(--bg)"/>
+<rect x="380" y="146" width="260" height="56" rx="8" fill="var(--bg)"/>
+<rect x="380" y="232" width="260" height="76" rx="8" fill="var(--bg)" stroke="var(--sun)" stroke-width="2"/>
+<rect x="380" y="338" width="260" height="56" rx="8" fill="var(--bg)"/>
+<rect x="740" y="338" width="240" height="56" rx="8"/>
+<rect x="740" y="180" width="240" height="96" rx="8" fill="var(--leafbg)"/>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#m)">
+<path d="M272 82H378"/>
+<path d="M378 104H274" stroke-dasharray="5 4"/>
+<path d="M290 415H330V112H378"/>
+<path d="M510 116V144"/>
+<path d="M510 202V230"/>
+<path d="M378 285H274" stroke="var(--sun)" stroke-width="2"/>
+<path d="M510 308V336"/>
+<path d="M640 366H738"/>
+<path d="M860 338V278"/>
+<path d="M640 352H652V96H642" stroke-dasharray="5 4"/>
+</g>
+<g fill="currentColor">
+<text x="36" y="46" font-weight="800" font-size="15" fill="var(--leaf)">Luống 1 (thật)</text>
+<text x="52" y="84" font-weight="600">ESP32 node bed1</text>
+<text x="52" y="104">DHT22: nhiệt độ, độ ẩm</text>
+<text x="52" y="122">Đất: độ ẩm %</text>
+<text x="52" y="140">Ánh sáng: cảm biến LDR</text>
+<text x="52" y="158">pH (chờ hiệu chuẩn)</text>
+<text x="52" y="174" font-size="12" fill="var(--mute)">OLED + 4 nút bấm</text>
+<text x="52" y="216" font-weight="600">Relay: bơm, mái che</text>
+<text x="52" y="233" font-size="12" fill="var(--mute)">tắt khi khởi động</text>
+<text x="52" y="278" font-weight="600">Lá cà chua</text>
+<text x="52" y="298" font-size="12" fill="var(--mute)">camera nhìn từ trên xuống</text>
+<text x="36" y="386" font-weight="800" font-size="15">Luống 2 … N</text>
+<text x="36" y="408">Node ESP32 mới, cùng mạch</text>
+<text x="36" y="428">tự đặt tên n-xxxxxx theo MAC</text>
+<text x="36" y="448" font-size="12" fill="var(--mute)">đo + tưới, chưa có camera</text>
+<text x="300" y="76" font-size="12" text-anchor="middle">số đo 10 s</text>
+<text x="300" y="122" font-size="12" text-anchor="middle">lệnh, AI</text>
+<text x="300" y="276" font-size="12" text-anchor="middle" fill="var(--soil)">chụp</text>
+<text x="376" y="46" font-weight="800" font-size="15" fill="var(--soil)">Raspberry Pi 4 (trạm)</text>
+<text x="394" y="84" font-weight="600">MQTT (Mosquitto)</text>
+<text x="394" y="104" font-size="12" fill="var(--mute)">Wi-Fi SmartFarm do Pi tự phát</text>
+<text x="394" y="170" font-weight="600">Ghi dữ liệu → farm.db</text>
+<text x="394" y="190" font-size="12" fill="var(--mute)">mọi luống, mọi sự kiện</text>
+<text x="520" y="224" font-size="12" fill="var(--mute)">trạng thái node</text>
+<text x="394" y="256" font-weight="600">Trạm AI luống 1</text>
+<text x="394" y="276">camera V2, 3 khung, bỏ phiếu 2/3</text>
+<text x="394" y="296" font-size="12" fill="var(--mute)">5 phút một lần + nút Chụp ngay</text>
+<text x="394" y="362" font-weight="600">Web app (đăng nhập)</text>
+<text x="394" y="382" font-size="12" fill="var(--mute)">bảng luống, nút tưới, thêm luống</text>
+<text x="668" y="230" font-size="12" transform="rotate(90 668 230)" fill="var(--mute)">lệnh tay</text>
+<text x="690" y="358" font-size="12" text-anchor="middle">HTTPS</text>
+<text x="754" y="362" font-weight="600">Tailscale (ở xa)</text>
+<text x="754" y="382" font-size="12" fill="var(--mute)">hoặc Wi-Fi tại chỗ</text>
+<text x="754" y="206" font-weight="800" font-size="15" fill="var(--leaf)">iPhone / laptop</text>
+<text x="754" y="228">số đo, ảnh lá, cảnh báo</text>
+<text x="754" y="248">tưới tay, mái che, chế độ</text>
+<text x="754" y="268" font-size="12" fill="var(--mute)">làm mới 3 giây một lần</text>
+<text x="740" y="440" font-size="12" fill="var(--mute)">AI chỉ báo tình trạng lá.</text>
+<text x="740" y="458" font-size="12" fill="var(--mute)">AI không bao giờ tự bật bơm.</text>
+</g>
+</svg>
+<figcaption>Mũi tên liền: dữ liệu đi lên Pi. Mũi tên đứt: lệnh đi xuống node. Node tự kiểm tra an toàn trước khi bơm: tối đa 20 s một lần, nghỉ 60 s, 180 s một ngày, đất đủ ẩm thì từ chối. Kết quả AI của luống 1 cũng gửi xuống màn OLED trên node, chỉ để hiển thị.</figcaption>
+</figure>
+
+<h2>Mỗi luống đo được gì</h2>
+<table class="stack">
+<thead><tr><th>Số đo / trạng thái</th><th>Từ đâu</th><th>Dùng để</th></tr></thead>
+<tbody>
+<tr><td>Nhiệt độ, độ ẩm không khí</td><td>DHT22 trên node</td><td>mái che tự bật khi ≥ 35 °C; gợi ý chống nấm khi ẩm ≥ 80 % và lá nghi bệnh</td></tr>
+<tr><td>Độ ẩm đất %</td><td>cảm biến điện trở, ADC chân 34</td><td>tự tưới khi &lt; 30 %, tưới tới 50 %, từ chối tưới khi ≥ 65 %</td></tr>
+<tr><td>Ánh sáng</td><td>LDR, ADC chân 35</td><td>mái che khi nắng gắt; không chụp lá khi trời tối</td></tr>
+<tr><td>pH</td><td>đầu dò pH qua cầu chia áp, chân 32</td><td>chỉ hiển thị sau khi hiệu chuẩn</td></tr>
+<tr><td>Bơm, mái che, chế độ tự động / tay</td><td>relay + firmware node</td><td>app hiện đang tưới, còn bao nhiêu giây, lý do dừng</td></tr>
+<tr><td>Sóng Wi-Fi, phiên bản, lỗi cảm biến</td><td>node gửi kèm mỗi 10 s</td><td>báo mất kết nối, cảm biến hỏng bằng lời dễ hiểu</td></tr>
+<tr><td>Tình trạng lá: Khỏe / Có vấn đề / Không chắc chắn</td><td>camera + AI trên Pi (luống có camera)</td><td>cảnh báo bệnh; mỗi ảnh lưu kèm số cảm biến lúc chụp</td></tr>
+</tbody>
+</table>
+
+<h2>Vòng chụp lá của luống 1</h2>
+<p>Pi hỏi node trước khi chụp, để không chụp lúc lá đang ướt hoặc trời tối.</p>
+<ol class="buoc">
+<li><b>5 phút một lần</b> hoặc bấm Chụp ngay trên app</li>
+<li class="bo"><b>Bơm đang chạy?</b> Bỏ lượt, ghi “Không chụp (bơm đang tưới)”</li>
+<li class="bo"><b>Vừa tưới chưa tới 2 phút?</b> Bỏ lượt, lá còn ướt</li>
+<li class="bo"><b>Trời tối theo LDR?</b> Bỏ lượt, ảnh tối dễ báo sai</li>
+<li><b>Chụp 3 khung, AI chạy từng khung</b> rồi bỏ phiếu 2/3</li>
+<li><b>Lưu kết quả + số cảm biến</b> rồi hiện trên app và OLED node</li>
+</ol>
+
+<h2>Thêm một luống mới</h2>
+<ol class="buoc">
+<li><b>Nạp firmware chung</b> cho ESP32 mới, gắn cảm biến như luống 1</li>
+<li><b>Cấp nguồn</b>: node tự vào Wi-Fi SmartFarm, tự đặt tên n-xxxxxx</li>
+<li><b>App → Thêm luống</b>: Pi liệt kê node vừa gửi số đo trong 2 phút</li>
+<li><b>Chọn node</b>: hiện Luống 2 với đủ ô số đo và nút tưới</li>
+</ol>
+<p class="nho">Không cần mật khẩu MQTT cho node mới. Mỗi node chỉ được ghi vào kênh mang tên của chính nó, nên node lạ không ra lệnh bơm cho luống khác được (đã thử 17/12).</p>
+
+<h2>Một Pi chụp được tối đa bao nhiêu luống</h2>
+<div class="so">
+<div><strong>4,84 s</strong>bấm chụp tới có kết quả (trung vị 5 lần đo trên Pi, 17/12; lâu nhất 5,58 s)</div>
+<div><strong>≈ 53 luống</strong>xử lý kịp trong một chu kỳ 5 phút nếu mỗi luống mất 5,58 s (300 ÷ 5,58)</div>
+<div class="uoc"><strong>8–10 node</strong>Wi-Fi do Pi tự phát chịu được (ước lượng theo chip Wi-Fi, chưa đo)</div>
+</div>
+<div class="thanh" aria-label="Giới hạn số luống theo từng phần">
+<div><b>Sức tính của Pi</b><p style="margin:0"><span style="width:100%"></span><em>khoảng 53 luống / 5 phút (tính từ số đo)</em></p></div>
+<div class="a"><b>Wi-Fi Pi tự phát</b><p style="margin:0"><span style="width:19%"></span><em>8–10 node (ước lượng); dùng router ngoài thì vài chục</em></p></div>
+<div class="a"><b>Camera cố định</b><p style="margin:0"><span style="width:2%"></span><em>1 luống, đúng vùng camera nhìn thấy (hiện tại)</em></p></div>
+</div>
+<p class="nho">Lần đo chưa có lá trong khung. Ảnh có lá thì AI chạy thêm tầng 2 cho từng lá (ảnh mẫu 1 khung: 336–561 ms). Thời gian thật khi có cây cần đo lại.</p>
+<p class="tra"><b>Trả lời thầy:</b> Pi đủ sức chạy AI cho vài chục luống mỗi 5 phút, nên Pi không phải chỗ nghẽn. Chỗ nghẽn là camera chỉ thấy một vùng. Hướng mở rộng: gắn pan-tilt 2 servo (đã in cột treo) để quay tới vài luống quanh cột, hoặc cắm thêm camera USB. Đo và tưới thì mọi luống đều có ngay nhờ node ESP32, không phụ thuộc camera.</p>
+
+<h2>Vì sao không gắn mỗi luống một Pi</h2>
+<p>Pi đắt hơn ESP32 nhiều lần, mà phần việc nặng (AI, lưu dữ liệu, web) chỉ cần làm một chỗ. Sửa giá theo hóa đơn của nhóm để so lại.</p>
+<div class="gia">
+<p><label for="sl">Số luống: <b id="sl-v">4</b></label><input id="sl" type="range" min="1" max="20" value="4"></p>
+<p><label for="gpi">Bộ Pi 4 + nguồn + thẻ nhớ (đ)</label><input id="gpi" type="number" min="0" step="10000" value="2000000"></p>
+<p><label for="gcam">Camera Pi (đ)</label><input id="gcam" type="number" min="0" step="10000" value="450000"></p>
+<p><label for="gnode">Một node: ESP32 + cảm biến + relay + mạch (đ)</label><input id="gnode" type="number" min="0" step="10000" value="350000"></p>
+</div>
+<div class="thanh" id="ss"></div>
+<p class="nho">Giá mặc định là giá ước lượng thị trường, chưa phải hóa đơn của nhóm. Cách “mỗi luống một Pi” vẫn cần node để đo và bơm, nên mỗi luống tính đủ Pi + camera + node.</p>
+
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('vi-VN')+' đ';
+function tinh(){
+  const n=+$('sl').value,pi=+$('gpi').value||0,cam=+$('gcam').value||0,nd=+$('gnode').value||0;
+  $('sl-v').textContent=n;
+  const a=n*(pi+cam+nd),b=pi+cam+n*nd,m=Math.max(a,b,1);
+  $('ss').innerHTML=[['Mỗi luống một Pi',a,'a'],['Một Pi + '+n+' node',b,'']].map(([t,v,c])=>
+    `<div class="${c}"><b>${t}</b><p style="margin:0"><span style="width:${v/m*100}%"></span><em>${f(v)}</em></p></div>`).join('')+
+    (n>1?`<p class="nho">Tiết kiệm ${f(a-b)} (${Math.round((a-b)/a*100)} %).</p>`:'');
+}
+['sl','gpi','gcam','gnode'].forEach(i=>$(i).addEventListener('input',tinh));
+tinh();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

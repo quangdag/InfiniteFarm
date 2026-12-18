@@ -1,0 +1,13 @@
+model,imgsz,split,nguon,cach,nguong,n,n_benh,n_khoe,accuracy,recall_benh,bao_dong_gia_khoe,macro_f1,ti_le_khong_chac
+ca_chua_la,224,val,tat_ca,argmax,0.5,283,211,72,0.9329,0.9479,0.1111,0.9127,0.0495
+ca_chua_la,224,val,tat_ca,nguong_val,0.49,283,211,72,0.9364,0.9526,0.1111,0.9169,0.0495
+ca_chua_la,224,val,cachua_mendeley_thucte,nguong_val,0.49,130,93,37,0.9538,1.0,0.1622,0.9403,0.0615
+ca_chua_la,224,val,plantdoc,nguong_val,0.49,76,73,3,0.9342,0.9452,0.3333,0.7047,0.0395
+ca_chua_la,224,val,tomato_village,nguong_val,0.49,77,45,32,0.9091,0.8667,0.0312,0.9081,0.039
+ca_chua_la,224,test_field,tat_ca,argmax,0.5,221,152,69,0.9005,0.9474,0.2029,0.8812,0.0452
+ca_chua_la,224,test_field,tat_ca,nguong_val,0.49,221,152,69,0.905,0.9539,0.2029,0.8861,0.0452
+ca_chua_la,224,test_field,cachua_mendeley_thucte,nguong_val,0.49,160,96,64,0.9187,0.9896,0.1875,0.9124,0.05
+ca_chua_la,224,test_field,plantdoc,nguong_val,0.49,61,56,5,0.8689,0.8929,0.4,0.6772,0.0328
+ca_chua_la,224,test_lab,tat_ca,argmax,0.5,77,45,32,0.8701,0.8444,0.0938,0.8683,0.039
+ca_chua_la,224,test_lab,tat_ca,nguong_val,0.49,77,45,32,0.8701,0.8444,0.0938,0.8683,0.039
+ca_chua_la,224,test_lab,tomato_village,nguong_val,0.49,77,45,32,0.8701,0.8444,0.0938,0.8683,0.039

@@ -1,0 +1,9 @@
+id,node,ts_node,ts_pi,cmd_id,action,reason,raw
+1,bed1,1795605030,1795605030.8497705,050ea554,on,manual,"{""id"":""050ea554"",""action"":""on"",""reason"":""manual"",""on_s"":20,""req_s"":30,""ts"":1795605030,""boot"":3}"
+2,bed1,1795605050,1795605050.8444686,050ea554,off,timeout,"{""id"":""050ea554"",""action"":""off"",""reason"":""timeout"",""on_s"":20,""req_s"":30,""ran_ms"":20002,""ts"":1795605050,""boot"":3}"
+3,bed1,1795605058,1795605058.47766,bbd85596,reject,cooldown,"{""id"":""bbd85596"",""action"":""reject"",""reason"":""cooldown"",""ts"":1795605058,""boot"":3}"
+4,bed1,1795605061,1795605061.7557516,13cc12be,reject,expired,"{""id"":""13cc12be"",""action"":""reject"",""reason"":""expired"",""ts"":1795605061,""boot"":3}"
+5,bed1,1795605064,1795605064.824191,050ea554,reject,duplicate,"{""id"":""050ea554"",""action"":""reject"",""reason"":""duplicate"",""ts"":1795605064,""boot"":3}"
+6,bed1,1795605067,1795605067.9022896,9a2c5e35,reject,already_off,"{""id"":""9a2c5e35"",""action"":""reject"",""reason"":""already_off"",""ts"":1795605067,""boot"":3}"
+7,bed1,1795605129,1795614907.2898672,ff09e557,reject,expired,"{""id"":""ff09e557"",""action"":""reject"",""reason"":""expired"",""ts"":1795605129,""boot"":3}"
+8,bed1,1795605134,1795614912.4089262,c90ddf29,reject,already_off,"{""id"":""c90ddf29"",""action"":""reject"",""reason"":""already_off"",""ts"":1795605134,""boot"":3}"

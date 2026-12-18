@@ -1,0 +1,15 @@
+# Ghi MQTT farm/# -> SQLite ~/smartfarm/farm.db. Cai: make mqtt-log (can sudo).
+[Unit]
+Description=SmartFarm MQTT -> SQLite
+Wants=network-online.target mosquitto.service
+After=network-online.target mosquitto.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/smartfarm
+ExecStart=/usr/bin/python3 /home/pi/smartfarm/t3/mqtt_logger.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

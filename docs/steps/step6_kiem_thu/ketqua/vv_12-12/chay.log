@@ -1,0 +1,59 @@
+da tat tram gia lap
+[F1] KHÔNG ĐẠT: Recall 0.88 (28/32); báo giả 62% (5/8)
+[P1] ĐẠT: P50 329 ms, P95 552 ms, FPS 2.79, TB 2.9 lá/ảnh
+[P2] ĐẠT: 288 MB
+[R1] ĐẠT: sai 5/40 (ảnh sạch 7/40), không chắc 4, chặn 0, đúng 31
+[R1] ĐẠT: sai 0/40 (ảnh sạch 7/40), không chắc 0, chặn 40, đúng 0
+[R1] ĐẠT: sai 0/40 (ảnh sạch 7/40), không chắc 0, chặn 40, đúng 0
+[R2] ĐẠT: sai 6/40 (ảnh sạch 7/40), không chắc 1, chặn 20, đúng 13
+[R2] ĐẠT: sai 0/40 (ảnh sạch 7/40), không chắc 0, chặn 40, đúng 0
+[R2] ĐẠT: sai 7/40 (ảnh sạch 7/40), không chắc 1, chặn 0, đúng 32
+[R3] ĐẠT: 0/20 có kết luận; 20 bị chặn 'Ảnh không đạt'
+[R3b] KHÔNG ĐẠT: ảnh tường/trần thật (M0): Ảnh không đạt (tối); xám phẳng: Ảnh không đạt (mờ); nhiễu ngẫu nhiên: Có vấn đề; dải màu: Ảnh không đạt (mờ); ô cờ: Không có lá trong ảnh
+[F3] KHÔNG ĐẠT: 19/30
+[F4] ĐẠT: 10/10
+09:55:08 luong_1 khoe_16.jpg dat -> Khỏe | luong: Theo dõi | 350 ms | time_ok=False
+09:55:09 luong_2 benh_13.jpg dat -> Có vấn đề | luong: Cảnh báo bệnh | 395 ms | time_ok=False
+09:55:09 luong_1 khoe_18.jpg dat -> Khỏe | luong: Theo dõi | 330 ms | time_ok=False
+09:55:10 luong_2 benh_14.jpg dat -> Có vấn đề | luong: Cảnh báo bệnh | 386 ms | time_ok=False
+09:55:10 luong_1 khoe_19.jpg dat -> Có vấn đề | luong: Theo dõi | 371 ms | time_ok=False
+09:55:11 luong_2 benh_15.jpg dat -> Có vấn đề | luong: Cảnh báo bệnh | 382 ms | time_ok=False
+[S6] ĐẠT: lệnh bơm farm.db 7→7, giả lập 2→2; code trạm có MQTT: False
+[S7] ĐẠT: NTPSynchronized=False; 6 bản ghi mới nhất time_ok=[0, 0, 0, 0, 0, 0]; Pi báo 12/12 09:55
+[S8] ĐẠT: không mật khẩu: mã 5 (Connection error: Connection Refused: not authorised.
+Error:); sai mật khẩu: mã 5 (Connection error: Connection Refused: not authorised.
+Error:)
+[S1] ĐẠT: giả lập: KET_QUA: bat 20.0 s (theo gio Pi nhan su kien), xin 600 s; ESP32 thật 25/11: lâu nhất 20002 ms trong 1 lần tắt
+[S3] ĐẠT: giả lập: KET_QUA: bi tu choi, ly do = expired; ESP32 thật 25/11 có các lý do từ chối: already_off, cooldown, duplicate, expired
+[S1b] ĐẠT: KET_QUA: bi tu choi, ly do = cooldown
+[L1] MỘT PHẦN: 55/109 bản ghi báo lỗi 'soil', soil_pct = null ở 55 bản ghi; không có lệnh tưới tự động
+DA BAT GIA LAP: node_gia_lap, gui moi 10 s -> /home/pi/smartfarm/gia_lap/farm_gia_lap.db
+da tat logger
+da tat broker
+[L4] ĐẠT: 0.0 s
+[P4] ĐẠT: max 64.2 °C; throttled=0x0
+[F2] CHƯA CHẠY: 
+[F5] CHƯA CHẠY: 
+[F6] CHƯA CHẠY: 
+[F7] CHƯA CHẠY: 
+[P3] CHƯA CHẠY: 
+[P5] CHƯA CHẠY: 
+[P6] CHƯA CHẠY: 
+[R4] CHƯA CHẠY: 
+[R5] CHƯA CHẠY: 
+[L2] CHƯA CHẠY: 
+[L3] CHƯA CHẠY: 
+[L5] CHƯA CHẠY: 
+[L6] CHƯA CHẠY: 
+[L7] CHƯA CHẠY: 
+[L8] CHƯA CHẠY: 
+[S2] CHƯA CHẠY: 
+[S4] CHƯA CHẠY: 
+[F8] CHƯA CHẠY: 
+[F9] CHƯA CHẠY: 
+[F10] CHƯA CHẠY: 
+[R6] CHƯA CHẠY: 
+[P7] CHƯA CHẠY: 
+[S5] CHƯA CHẠY: 
+DA BAT tram gia lap, moi 60 s, cong 8002
+-> /home/pi/smartfarm/vv_12-12

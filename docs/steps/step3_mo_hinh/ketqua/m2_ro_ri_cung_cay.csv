@@ -1,0 +1,9 @@
+nguon,model,tap,bo_anh_co_train_cosine_ge,cosine_nen_kho_khac_max,n_anh_test_co_la,n_bi_bo,ti_le_bi_bo,n_khoe,n_benh,bao_dong_gia_khoe,recall_benh,macro_f1,kt95_bao_dong_gia_khoe,kt95_recall_benh,kt95_macro_f1
+cachua_pakistan_vuon,tang2_ca_chua_la_yolov8ncls_224_v5.pt,test 40%,,0.73,200,0,0.0,44,156,0.0455,0.9423,0.9241,0.000-0.115,0.904-0.976,0.875-0.966
+cachua_pakistan_vuon,tang2_ca_chua_la_yolov8ncls_224_v5.pt,test 40%,0.88,0.73,200,4,0.02,43,153,0.0233,0.9412,0.93,0.000-0.079,0.904-0.975,0.885-0.970
+cachua_pakistan_vuon,tang2_ca_chua_la_yolov8ncls_224_v5.pt,test 40%,0.8,0.73,200,33,0.165,28,139,0.0357,0.964,0.9391,0.000-0.125,0.930-0.993,0.884-0.980
+cachua_pakistan_vuon,tang2_ca_chua_la_yolov8ncls_224_v5.pt,test 40%,0.7,0.73,200,87,0.435,10,103,0.0,0.9612,0.9068,0.000-0.000,0.922-0.991,0.798-0.979
+ot_ando_vuon,tang2_ot_la_yolov8ncls_224_v5.pt,test 40%,,0.651,576,0,0.0,128,448,0.0312,0.9844,0.9726,0.007-0.064,0.973-0.995,0.955-0.987
+ot_ando_vuon,tang2_ot_la_yolov8ncls_224_v5.pt,test 40%,0.88,0.651,576,189,0.328,80,307,0.05,0.9772,0.9573,0.011-0.105,0.959-0.993,0.930-0.980
+ot_ando_vuon,tang2_ot_la_yolov8ncls_224_v5.pt,test 40%,0.8,0.651,576,291,0.505,71,214,0.0563,0.9766,0.958,0.013-0.116,0.954-0.995,0.928-0.984
+ot_ando_vuon,tang2_ot_la_yolov8ncls_224_v5.pt,test 40%,0.7,0.651,576,394,0.684,39,143,0.0769,0.993,0.9667,0.000-0.167,0.978-1.000,0.931-0.993

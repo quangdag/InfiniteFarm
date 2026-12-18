@@ -1,0 +1,6 @@
+pha,bat_dau,giay,so_anh,anh_moi_giay,cpu_phan_tram,nhiet_c,ha_xung,w_uoc_tinh,w_thap,w_cao,j_moi_anh,j_moi_anh_thap,j_moi_anh_cao,j_them_do_ai_moi_anh
+nghi,16:53:38,60.0,0,0.0,0.4,42.8,throttled=0x0,2.72,2.12,2.91,,,,
+chuoi_ncnn_fp32_1la,16:54:48,60.2,213,3.537,88.1,60.8,throttled=0x0,5.96,5.9,6.76,1.685,1.668,1.911,0.922
+chuoi_ncnn_fp16_1la,16:55:59,60.2,216,3.59,88.8,61.3,throttled=0x0,5.99,5.93,6.79,1.668,1.651,1.891,0.915
+chuoi_onnx_fp32_1la,16:57:09,60.4,134,2.22,99.0,68.6,throttled=0x0,6.36,6.37,7.24,2.867,2.868,3.26,1.65
+chuoi_onnx_int8_1la,16:58:20,60.3,169,2.804,99.0,68.6,throttled=0x0,6.36,6.37,7.24,2.27,2.272,2.582,1.307

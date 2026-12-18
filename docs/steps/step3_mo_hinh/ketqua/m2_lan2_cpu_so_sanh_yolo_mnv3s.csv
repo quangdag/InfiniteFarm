@@ -1,0 +1,14 @@
+chi_so,yolov8n_cls_224,mobilenetv3_small_224,ghi_chu
+val_macro_f1,0.957,0.9648,chon epoch theo val; nguong 0.5
+test_field_recall_benh,0.9853,0.9853,221 anh vuon (Mendeley 160 + PlantDoc 61); KPI >= 0.90
+test_field_bao_dong_gia_khoe,0.1647,0.2588,85 la khoe; KPI <= 0.10
+test_field_macro_f1,0.9212,0.8789,
+test_lab_recall_benh,0.8667,0.9778,77 anh Tomato-Village
+test_lab_macro_f1,0.8811,0.946,KPI >= 0.95
+test_field_la_khoe_bi_bao_nham,14,22,12 la bi CA HAI model bao nham -> loi nam o du lieu (nhan/mien anh) hon la o kien truc
+test_lab_la_benh_bi_bo_sot,6,1,
+so_tham_so_trieu,1.44,1.52,
+file_best_pt_MB,3.0,6.2,YOLO luu FP16; MobileNetV3 luu FP32
+do_tre_P50_ms_PC_4_luong,5.2,4.8,CHI THAM KHAO: PyTorch tren PC (CPU 20 luong; gioi han 4 luong nhu Pi); so that do tren Pi o Step 4
+do_tre_P95_ms_PC_4_luong,9.0,6.1,CHI THAM KHAO
+thoi_gian_train_CPU_giay,710,862,MobileNetV3 dung som o epoch 28 (best epoch 18)

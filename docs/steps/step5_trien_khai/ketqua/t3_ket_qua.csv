@@ -1,0 +1,11 @@
+ngay,phep_thu,ket_qua,dat,ghi_chu
+2026-11-25,MQTT khong mat khau,bi tu choi,co,mosquitto 2.0.21 allow_anonymous false + ACL theo node
+2026-11-25,ESP32 vao Wi-Fi SmartFarm + MQTT (user bed1),online,co,RSSI -26..-49 dBm (cach Pi ~1 m)
+2026-11-25,Telemetry 60 s vao SQLite,21 dong (boot/seq/rssi/soil_raw),mot phan,DHT11 tra null (nghi phan cung; thu ca kieu DHT11 va DHT22); cam bien dat chua cam (soil_raw 0-163 la chan noi)
+2026-11-25,Lenh tuoi xin 30 s,bat 20.0 s roi tat (ran_ms 20002; reason timeout),co,cat bang esp_timer; LED chua noi -> do theo su kien node gui ve
+2026-11-25,Lenh ngay sau lan bat,reject cooldown,co,nghi toi thieu 60 s
+2026-11-25,Lenh cu 1 gio (ts - 3600),reject expired,co,TTL 60 s
+2026-11-25,Lenh trung id,reject duplicate,co,
+2026-11-25,Lenh dung khi bom dang tat,reject already_off,co,lenh dung khong can gio/TTL
+2026-11-25,Gio Pi nhay +2 h 44 ph (chinh tay) -> lenh moi,reject expired (dong ho node cu),an toan,firmware sua: lay gio Pi moi 5 phut + bao clock_skew va lay gio ngay
+2026-11-25,Rut USB ESP32 -> Pi nhan offline (LWT),18.3-18.5 s,co,keepalive 15 s (toi da ~22.5 s); do bang gio laptop luc mat COM3 vs gio Pi nhan offline; lech dong ho Pi-laptop do truoc 107.06 s va sau 107.21 s

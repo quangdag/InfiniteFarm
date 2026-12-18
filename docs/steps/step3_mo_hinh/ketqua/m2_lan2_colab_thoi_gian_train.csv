@@ -1,0 +1,6 @@
+model,xong_luc_utc,giay,device
+tang1_la_yolov8n_512_v2,2026-11-23 18:20,2895,0
+tang2_ca_chua_la_yolov8ncls_224_v2,2026-11-23 18:26,290,0
+tang2_dua_leo_la_yolov8ncls_224_v2,2026-11-23 18:29,185,0
+tang2_ot_la_yolov8ncls_224_v2,2026-11-23 18:31,115,0
+tang2_dua_leo_qua_yolov8ncls_224_v2,2026-11-23 18:32,57,0

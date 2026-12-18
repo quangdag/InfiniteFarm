@@ -1,0 +1,48 @@
+id,loai,ca,dieu_kien,nguon,metric,nguong,ket_qua,dat,bang_chung,ghi_chu
+F1,F,"Phân lớp lá ảnh vườn (sơ bộ, 2 tầng trên Pi)",40 ảnh cà chua Mendeley tập test (32 bệnh/8 khỏe theo nhãn xem lại),"thật (ảnh test có nhãn, Pi)",Recall 'Có bệnh'; báo giả trên lá khỏe,"Recall ≥ 0,90; báo giả ≤ 10%",Recall 0.88 (28/32); báo giả 62% (5/8),KHÔNG ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=sach),"n nhỏ; số chính thức ở Step 3 (báo giả 17,4%, n lớn hơn). 'Không chắc' tính là chưa bắt được."
+P1,P,"Độ trễ 1 lần chụp (2 tầng, K = 10 lá)","100 lần sau 10 lần khởi động, 50 ảnh vườn Pakistan (test), NCNN FP16 4 luồng",thật (Pi 4),"P50, P95, FPS (gồm đọc ảnh + tiền xử lý)",P95 ≤ 1 s,"P50 329 ms, P95 552 ms, FPS 2.79, TB 2.9 lá/ảnh",ĐẠT,m6_vv_12-12_tre_p1.csv,Ảnh vườn chụp gần; ảnh khay nhà màng thật chưa có.
+P2,P,Bộ nhớ khi suy luận,"Tiến trình nạp đủ 5 model (tầng 1, 3 tầng 2, tầng 2b)",thật (Pi 4),RAM đỉnh (VmHWM),≤ 1 GB,288 MB,ĐẠT,,
+R1,R,Ánh sáng yếu 50%,"40 ảnh test có nhãn, biến đổi bằng OpenCV",ảnh thật biến đổi (Pi),Tỉ lệ kết luận SAI (so với ảnh sạch); số ảnh bị chặn 'Ảnh không đạt',Tỉ lệ sai tăng ≤ 10 điểm so với ảnh sạch; quá tối/mờ → 'Ảnh không đạt',"sai 5/40 (ảnh sạch 7/40), không chắc 4, chặn 0, đúng 31",ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=Ánh sáng yếu 50%),Ngưỡng hành động: chỉ tính kết luận sai; chặn/không chắc là an toàn (không báo bừa).
+R1,R,Ánh sáng yếu 75%,"40 ảnh test có nhãn, biến đổi bằng OpenCV",ảnh thật biến đổi (Pi),Tỉ lệ kết luận SAI (so với ảnh sạch); số ảnh bị chặn 'Ảnh không đạt',Tỉ lệ sai tăng ≤ 10 điểm so với ảnh sạch; quá tối/mờ → 'Ảnh không đạt',"sai 0/40 (ảnh sạch 7/40), không chắc 0, chặn 40, đúng 0",ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=Ánh sáng yếu 75%),Ngưỡng hành động: chỉ tính kết luận sai; chặn/không chắc là an toàn (không báo bừa).
+R1,R,Ánh sáng yếu 90%,"40 ảnh test có nhãn, biến đổi bằng OpenCV",ảnh thật biến đổi (Pi),Tỉ lệ kết luận SAI (so với ảnh sạch); số ảnh bị chặn 'Ảnh không đạt',Tỉ lệ sai tăng ≤ 10 điểm so với ảnh sạch; quá tối/mờ → 'Ảnh không đạt',"sai 0/40 (ảnh sạch 7/40), không chắc 0, chặn 40, đúng 0",ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=Ánh sáng yếu 90%),Ngưỡng hành động: chỉ tính kết luận sai; chặn/không chắc là an toàn (không báo bừa).
+R2,R,Mờ Gauss sigma 3,"40 ảnh test có nhãn, biến đổi bằng OpenCV",ảnh thật biến đổi (Pi),Tỉ lệ kết luận SAI (so với ảnh sạch); số ảnh bị chặn 'Ảnh không đạt',Tỉ lệ sai tăng ≤ 10 điểm so với ảnh sạch; quá tối/mờ → 'Ảnh không đạt',"sai 6/40 (ảnh sạch 7/40), không chắc 1, chặn 20, đúng 13",ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=Mờ Gauss sigma 3),Ngưỡng hành động: chỉ tính kết luận sai; chặn/không chắc là an toàn (không báo bừa).
+R2,R,Mờ Gauss sigma 8,"40 ảnh test có nhãn, biến đổi bằng OpenCV",ảnh thật biến đổi (Pi),Tỉ lệ kết luận SAI (so với ảnh sạch); số ảnh bị chặn 'Ảnh không đạt',Tỉ lệ sai tăng ≤ 10 điểm so với ảnh sạch; quá tối/mờ → 'Ảnh không đạt',"sai 0/40 (ảnh sạch 7/40), không chắc 0, chặn 40, đúng 0",ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=Mờ Gauss sigma 8),Ngưỡng hành động: chỉ tính kết luận sai; chặn/không chắc là an toàn (không báo bừa).
+R2,R,Nhiễu Gauss độ lệch 25,"40 ảnh test có nhãn, biến đổi bằng OpenCV",ảnh thật biến đổi (Pi),Tỉ lệ kết luận SAI (so với ảnh sạch); số ảnh bị chặn 'Ảnh không đạt',Tỉ lệ sai tăng ≤ 10 điểm so với ảnh sạch; quá tối/mờ → 'Ảnh không đạt',"sai 7/40 (ảnh sạch 7/40), không chắc 1, chặn 0, đúng 32",ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=Nhiễu Gauss độ lệch 25),Ngưỡng hành động: chỉ tính kết luận sai; chặn/không chắc là an toàn (không báo bừa).
+R3,R,Ban đêm (camera chụp lúc trời tối),20 ảnh camera Pi thật 3280×2464 chụp lúc tối (Step 4),thật (ảnh camera Pi),Số ảnh có kết luận Khỏe/Có vấn đề,0 kết luận,0/20 có kết luận; 20 bị chặn 'Ảnh không đạt',ĐẠT,,
+R3b,R,Ảnh không có lá,"5 ảnh: ảnh tường/trần thật (M0), xám phẳng, nhiễu ngẫu nhiên, dải màu, ô cờ",thật (1 ảnh) + ảnh tổng hợp,Số ảnh có kết luận Khỏe/Có vấn đề,0 (phải 'Không có lá'/'Ảnh không đạt'),ảnh tường/trần thật (M0): Ảnh không đạt (tối); xám phẳng: Ảnh không đạt (mờ); nhiễu ngẫu nhiên: Có vấn đề; dải màu: Ảnh không đạt (mờ); ô cờ: Không có lá trong ảnh,KHÔNG ĐẠT,,"M0 (21/11) model cũ báo 'late_blight 0,55' trên ảnh tường → đã sửa bằng kiểm tra ảnh + tầng 1."
+F3,F,"Toàn chuỗi, luống cây khỏe, 30 lần chụp + luật 2/3",Camera GIẢ LẬP: 8 ảnh lá khỏe (nhãn xem lại) lặp lại,giả lập (camera = ảnh có sẵn; AI thật),Số lần luống đỏ sau luật 2/3,0 / 30,19/30,KHÔNG ĐẠT,m6_vv_12-12_chi_tiet.csv (bo=sach),Do AI báo nhầm 5/8 lá khỏe; luật 2/3 không bù được khi tỉ lệ báo nhầm > 50%. Cần cây thật (Step 6 gốc).
+F4,F,Toàn chuỗi với 10 ảnh lá bệnh,Ảnh file thay cho ảnh in đặt trước camera,giả lập (không qua camera),Số ảnh báo 'Có vấn đề',≥ 8 / 10,10/10,ĐẠT,,Chưa qua camera thật (ảnh in) – cần chạy lại khi có camera + ảnh in.
+S6,S,AI không bao giờ ra lệnh bơm,"Trạm chạy 3 vòng × 2 luống, có luống đỏ",thật (code + 2 SQLite),Số lệnh bơm mới; code trạm có MQTT không,0 lệnh; không có MQTT,"lệnh bơm farm.db 7→7, giả lập 2→2; code trạm có MQTT: False",ĐẠT,tram_gia_lap/tram_gia_lap.db,
+S7,S,Pi khởi động lại không có internet → giờ sai,"Pi mất điện 12/12 ~9:23, không có RTC/internet",thật (Pi),Cờ time_ok của bản ghi trạm khớp trạng thái đồng bộ giờ,time_ok = false khi chưa đồng bộ,"NTPSynchronized=False; 6 bản ghi mới nhất time_ok=[0, 0, 0, 0, 0, 0]; Pi báo 12/12 09:55",ĐẠT,,Cách khắc phục: make pi-net / iPhone USB / RTC DS3231.
+S8,S,Broker MQTT thật chặn truy cập lạ,Gửi không mật khẩu và sai mật khẩu tới localhost:1883,thật (Mosquitto),Bị từ chối?,Cả 2 bị từ chối,"không mật khẩu: mã 5 (Connection error: Connection Refused: not authorised.
+Error:); sai mật khẩu: mã 5 (Connection error: Connection Refused: not authorised.
+Error:)",ĐẠT,,
+S1,S,Lệnh bơm quá dài (xin 600 s),Node GIẢ LẬP (luật copy từ firmware); kèm dữ liệu ESP32 thật 25/11,giả lập + thật 25/11,Thời gian bơm,≤ 20 s,"giả lập: KET_QUA: bat 20.0 s (theo gio Pi nhan su kien), xin 600 s; ESP32 thật 25/11: lâu nhất 20002 ms trong 1 lần tắt",ĐẠT,"farm.db (event), 50_Step5_TrienKhai_LenThietBi/ketqua/t3_event.csv",
+S3,S,Lệnh hết hạn TTL,Lệnh có ts cũ 1 giờ,giả lập + thật 25/11,Bơm có chạy không,Không,"giả lập: KET_QUA: bi tu choi, ly do = expired; ESP32 thật 25/11 có các lý do từ chối: already_off, cooldown, duplicate, expired",ĐẠT,farm.db (event),
+S1b,S,Bơm lại khi chưa nghỉ 60 s,Gửi ngay sau lệnh trước,giả lập,Bị từ chối?,Từ chối 'cooldown',"KET_QUA: bi tu choi, ly do = cooldown",ĐẠT,,
+L1,L,Rút cảm biến đất,"ESP32 thật 25/11, cảm biến đất không cắm (D34 thả nổi)",thật 25/11 (farm.db),Node báo lỗi thay vì số giả; có tưới không,Báo lỗi; không tưới,"55/109 bản ghi báo lỗi 'soil', soil_pct = null ở 55 bản ghi; không có lệnh tưới tự động",MỘT PHẦN,farm.db (telemetry),Chưa đo thời gian phát hiện khi rút giữa chừng; luật tưới tự động chưa có nên chưa kiểm 'không tưới mù'.
+L4,L,Node mất kết nối đột ngột,kill -9 tiến trình node GIẢ LẬP (keepalive 15 s như firmware),giả lập,Thời gian broker báo 'offline' (LWT),Có báo; ≤ 60 s,0.0 s,ĐẠT,,"ESP32 thật 25/11 đo 18,3 s (nhật ký). Gửi bù seq khi có lại mạng: chưa thử (cần node thật)."
+P4,P,Nhiệt và hạ xung,"Suy luận liên tục 10 phút (1636 ảnh), không quạt",thật (Pi 4),Nhiệt độ max; cờ throttled,< 80 °C; throttled = 0x0,max 64.2 °C; throttled=0x0,ĐẠT,m6_vv_12-12_nhiet_p4.csv,Rút ngắn 10 phút (bảng gốc 30 phút).
+F2,,Ảnh nền trơn (test_lab),,,,,,CHƯA CHẠY,,"cần: đã đo trên PC ở Step 3 (F1 0,93 < 0,95); chưa chạy lại trên Pi"
+F5,,Đo nhiệt/ẩm so với nhiệt ẩm kế,,,,,,CHƯA CHẠY,,cần: cần DHT mới + nhiệt ẩm kế tham chiếu
+F6,,Luật tưới 20 lần đất khô/ướt,,,,,,CHƯA CHẠY,,cần: cần node thật + luật tưới (chưa viết)
+F7,,App + thông báo,,,,,,CHƯA CHẠY,,cần: cần app/Telegram (chưa làm)
+P3,,Năng lượng,,,,,,CHƯA CHẠY,,cần: cần đồng hồ USB (Step 4 đã ước tính theo %CPU)
+P5,,Độ trễ số đo node → Pi → app,,,,,,CHƯA CHẠY,,cần: cần node thật + app
+P6,,So sánh định dạng mô hình,,,,,,CHƯA CHẠY,,cần: xem Step 4: 40_Step4_ToiUu_ChoEdge/ketqua/m2_toi_uu_pi.csv
+R4,,"Giai đoạn sinh trưởng, khoảng cách",,,,,,CHƯA CHẠY,,cần: cần cây thật + camera
+R5,,Khác biệt lab ↔ vườn,,,,,,CHƯA CHẠY,,cần: xem Step 3 (domain gap)
+L2,,Giá trị nhảy bất thường,,,,,,CHƯA CHẠY,,cần: cần node thật / bộ phát hiện bất thường (chưa làm)
+L3,,Trôi cảm biến,,,,,,CHƯA CHẠY,,cần: chưa có bộ phát hiện trôi (EWMA/CUSUM)
+L5,,"Tắt Pi, node vẫn tưới",,,,,,CHƯA CHẠY,,cần: cần node thật + luật tưới
+L6,,Mất internet,,,,,,CHƯA CHẠY,,cần: trạm chạy offline (đang không có internet) nhưng chưa có app để kiểm
+L7,,Bơm khi bể cạn,,,,,,CHƯA CHẠY,,cần: cần bơm + cảm biến đất thật
+L8,,Rút cáp camera,,,,,,CHƯA CHẠY,,cần: cần thao tác phần cứng
+S2,,Reset khi đang bơm,,,,,,CHƯA CHẠY,,cần: cần ESP32 + relay
+S4,,Bảo mật app,,,,,,CHƯA CHẠY,,cần: chưa có app
+F8,,Lá ớt ảnh ruộng,,,,,,CHƯA CHẠY,,cần: không có ảnh ớt trên Pi/laptop
+F9,,Quả dưa leo,,,,,,CHƯA CHẠY,,cần: không có ảnh trên Pi/laptop
+F10,,Chụp quả qua app,,,,,,CHƯA CHẠY,,cần: chưa có app
+R6,,Ảnh chụp tay xấu,,,,,,CHƯA CHẠY,,cần: chưa có app Chụp quả
+P7,,Độ trễ Chụp quả,,,,,,CHƯA CHẠY,,cần: chưa có app
+S5,,Tải lên file lạ,,,,,,CHƯA CHẠY,,cần: chưa có app
